@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Browser Phish",
+  "version": "2.0",
+  "permissions": ["activeTab", "scripting", "storage", "alarms"],
+  "action": {
+    "default_title": "Browser Phish Status"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>", "http://127.0.0.1/*", "http://localhost/*"],
+      "js": ["content.bundle.js"],
+      "run_at": "document_end"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "tfjs_model/model.json",
+        "tfjs_model/normalization.json",
+        "tfjs_model/*.bin"
+      ],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
